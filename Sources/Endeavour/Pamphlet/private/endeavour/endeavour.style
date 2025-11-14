@@ -1,6 +1,6 @@
 #define PAMPHLET_PREPROCESSOR
 
-<style>
+<style nonce="SESSION_UUID">
     :root {
         --end-peer0-dark: #145066;
         --end-peer1-dark: #306638;

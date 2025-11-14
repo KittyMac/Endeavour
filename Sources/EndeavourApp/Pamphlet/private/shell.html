@@ -54,7 +54,7 @@ ID_ELEMENT(document##ID, VSTACK()MAXHEIGHT(50)STDSHADOW()MARGIN(1,1,0,1)DOCUMENT
     #include <./figurehead/figurehead.style>
     #include <./endeavour/endeavour.style>
     
-    <script>
+    <script nonce="SESSION_UUID">
         // Required by Picaroon to hook up server-side actor with user to maintain state across connections
         if (sessionStorage.getItem("Session-Id") == undefined) {
             let sessionUUID = document.cookie.match(/SESSION_UUID=([A-Z0-9\-]*);?/);
@@ -66,7 +66,7 @@ ID_ELEMENT(document##ID, VSTACK()MAXHEIGHT(50)STDSHADOW()MARGIN(1,1,0,1)DOCUMENT
         
     <script src="script.combined.js"></script>
     
-    <style>
+    <style nonce="SESSION_UUID">
         h1 {
             ROBOTO(2)
         }
@@ -117,7 +117,7 @@ ID_ELEMENT(document##ID, VSTACK()MAXHEIGHT(50)STDSHADOW()MARGIN(1,1,0,1)DOCUMENT
     
     <script src="public/endeavour/editor.bundle.js"></script>
     
-    <script>
+    <script nonce="SESSION_UUID">
         InitFigurehead();
         
         function handleCreateDocument(xhttp, serviceJson) {
