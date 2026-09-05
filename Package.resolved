@@ -32,8 +32,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/KittyMac/Flynn.git",
       "state" : {
-        "revision" : "acccb0fa6a75ba9278daf617bc477b6636332071",
-        "version" : "0.4.125"
+        "branch" : "develop-rocco/unsafeSender",
+        "revision" : "da5da69063df91e1d0c2076b0c4f3eb17d5333da"
       }
     },
     {
@@ -77,8 +77,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/KittyMac/Picaroon.git",
       "state" : {
-        "revision" : "b0cdcd70e7e0a5c623a2761866ffd42e063cf09e",
-        "version" : "0.4.229"
+        "branch" : "develop-rocco/unsafeSender",
+        "revision" : "80e15819743795aa1582839dec4102afc95b3460"
       }
     },
     {

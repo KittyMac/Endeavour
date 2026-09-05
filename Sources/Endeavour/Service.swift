@@ -29,8 +29,7 @@ extension Endeavour {
             for documentUUID in openDocumentVersions.keys {
                 Endeavour.shared.beLeaveDocument(userUUID: self.userUUID,
                                                  service: self,
-                                                 documentUUID: documentUUID,
-                                                 self) { _ in
+                                                 documentUUID: documentUUID) { _ in
                     documentsToLeave -= 1
                     if documentsToLeave <= 0 {
                         returnCallback()
@@ -80,8 +79,7 @@ extension Endeavour {
 
             Endeavour.shared.beNewDocument(userUUID: userUUID,
                                            named: name,
-                                           content: content,
-                                           self) { documentInfo, document, error in
+                                           content: content) { documentInfo, document, error in
                 if let error = error {
                     return returnCallback(jsonElement,
                                           HttpResponse(error: error))
@@ -112,8 +110,7 @@ extension Endeavour {
 
             Endeavour.shared.beLeaveDocument(userUUID: userUUID,
                                              service: self,
-                                             documentUUID: documentUUID,
-                                             self) { error in
+                                             documentUUID: documentUUID) { error in
                 if let error = error {
                     return returnCallback(jsonElement,
                                           HttpResponse(error: error))
@@ -135,8 +132,7 @@ extension Endeavour {
 
             Endeavour.shared.beJoinDocument(userSession: userSession,
                                             userUUID: userUUID,
-                                            documentUUID: documentUUID,
-                                            self) { documentInfo, document, error in
+                                            documentUUID: documentUUID) { documentInfo, document, error in
                 if let error = error {
                     return returnCallback(jsonElement,
                                           HttpResponse(error: error))
@@ -169,8 +165,7 @@ extension Endeavour {
             }
 
             document.beSave(peer: userUUID,
-                            version: version,
-                            self) { error in
+                            version: version) { error in
                 if let error = error {
                     return returnCallback(jsonElement,
                                           HttpResponse(error: error))
@@ -193,8 +188,7 @@ extension Endeavour {
             }
 
             document.beRevert(peer: userUUID,
-                              version: version,
-                              self) { error in
+                              version: version) { error in
                 if let error = error {
                     return returnCallback(jsonElement,
                                           HttpResponse(error: error))
@@ -221,8 +215,7 @@ extension Endeavour {
                                clientID: clientID,
                                version: version,
                                updates: jsonElement[element: "updates"],
-                               cursors: jsonElement[element: "cursors"],
-                               self) { error in
+                               cursors: jsonElement[element: "cursors"]) { error in
                 if let error = error {
                     return returnCallback(jsonElement,
                                           HttpResponse(error: error))
@@ -307,8 +300,7 @@ extension Endeavour {
             guard clientVersion < documentVersion else { return }
 
             document.beGetUpdates(peer: userUUID,
-                                  version: clientVersion,
-                                  self) { updateJson in
+                                  version: clientVersion) { updateJson in
                 guard let updateJson = updateJson else { return }
 
                 self.queueForLongPull(serviceResponse: JsonElement(unknown: [

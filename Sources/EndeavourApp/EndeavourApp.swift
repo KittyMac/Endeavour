@@ -104,7 +104,7 @@ public enum EndeavourApp {
         Endeavour.shared.beNewDocument(userUUID: ownerUUID,
                                        named: "SwiftSample",
                                        content: swiftSample,
-                                       Flynn.any) { documentInfo, document, error in
+                                       unsafeSender: Flynn.any) { documentInfo, document, error in
             guard let _ = documentInfo,
                   let document = document else {
                 fatalError(error?.description ?? "failed to create SwiftSample")

@@ -56,16 +56,16 @@ public struct DocumentInfo {
 public protocol Documentable: Actor {
     @discardableResult
     func beSave(documentInfo: DocumentInfo,
-                _ sender: Actor,
+                unsafeSender: Actor?,
                 _ callback: @escaping ((Error?) -> Void)) -> Self
     @discardableResult
     func beRevert(documentInfo: DocumentInfo,
-                  _ sender: Actor,
+                  unsafeSender: Actor?,
                   _ callback: @escaping ((DocumentContent?, Error?) -> Void)) -> Self
     @discardableResult
     func beAuthorize(userSession: UserServiceableSession,
                      user: UserUUID,
-                     _ sender: Actor,
+                     unsafeSender: Actor?,
                      _ callback: @escaping ((UserAccessMode, Hitch?) -> Void)) -> Self
 }
 
@@ -171,7 +171,7 @@ extension Endeavour {
 
             delegate.beAuthorize(userSession: userSession,
                                  user: owner.userUUID,
-                                 self) { _, userName in
+                                 unsafeSender: self) { _, userName in
                 self.owner.name = userName
             }
         }
@@ -211,7 +211,7 @@ extension Endeavour {
                 if let delegate = delegate {
                     delegate.beAuthorize(userSession: userSession,
                                          user: user,
-                                         self) { accessMode, userName in
+                                         unsafeSender: self) { accessMode, userName in
                         switch accessMode {
                         case .observer:
                             self.observers[user] = DocumentUser(userUUID: user, name: userName)
@@ -334,7 +334,8 @@ extension Endeavour {
             // "save" the document by:
             // 1. tell some other thing that the document wants to be saved
             // 2. other thing persists the document, returns nil on success and error if not
-            delegate.beSave(documentInfo: getDocumentInfo(user: peer), self) { error in
+            delegate.beSave(documentInfo: getDocumentInfo(user: peer),
+                            unsafeSender: self) { error in
                 if let error = error {
                     return returnCallback(error)
                 }
@@ -364,7 +365,8 @@ extension Endeavour {
             }
 
             // all the delegate to reset the content of the document
-            delegate.beRevert(documentInfo: getDocumentInfo(user: peer), self) { content, error in
+            delegate.beRevert(documentInfo: getDocumentInfo(user: peer),
+                              unsafeSender: self) { content, error in
                 guard let content = content else {
                     return returnCallback("Reverted content was nil")
                 }

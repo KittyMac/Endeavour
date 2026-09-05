@@ -23,7 +23,7 @@ public class Endeavour: Actor {
                                  _ returnCallback: @escaping (DocumentInfo?, Document?, Error?) -> Void) {
         let document = Document(owner: userUUID,
                                 content: content)
-        document.beGetInfo(user: userUUID, self) { documentInfo, error in
+        document.beGetInfo(user: userUUID) { documentInfo, error in
             guard error == nil else { return returnCallback(nil, nil, error) }
             guard let documentInfo = documentInfo else { return returnCallback(nil, nil, "document info is missing") }
             self.documents[documentInfo.uuid] = document
@@ -38,7 +38,7 @@ public class Endeavour: Actor {
         let document = Document(owner: userUUID,
                                 named: named,
                                 content: content)
-        document.beGetInfo(user: userUUID, self) { documentInfo, error in
+        document.beGetInfo(user: userUUID) { documentInfo, error in
             guard error == nil else { return returnCallback(nil, nil, error) }
             guard let documentInfo = documentInfo else { return returnCallback(nil, nil, "document info is missing") }
             self.documents[documentInfo.uuid] = document
@@ -55,7 +55,6 @@ public class Endeavour: Actor {
         }
         document.beAdd(userSession: userSession,
                        user: userUUID,
-                       self,
                        returnCallback)
     }
 
@@ -68,8 +67,7 @@ public class Endeavour: Actor {
         }
 
         document.beLeave(user: userUUID,
-                         service: service,
-                         self) { closed, error in
+                         service: service) { closed, error in
             if closed {
                 self.documents[documentUUID] = nil
             }
