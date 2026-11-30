@@ -57,9 +57,18 @@ class PeerWidget extends WidgetType {
     }
     
     toDOM() {
-        const placeholder = document.createElement('div');
-        placeholder.innerHTML = `<span class="cm-peerCaret" style="color: ${this.color.light};background-color: ${this.color.color}; border-color: ${this.color.color}"><div class='cm-peerInfo'>${this.name}</div></span>`;
-        return placeholder.firstElementChild;
+        const caret = document.createElement('span');
+        caret.className = 'cm-peerCaret';
+        caret.style.color = this.color.light;
+        caret.style.backgroundColor = this.color.color;
+        caret.style.borderColor = this.color.color;
+
+        const info = document.createElement('div');
+        info.className = 'cm-peerInfo';
+        info.textContent = this.name;
+
+        caret.appendChild(info);
+        return caret;
     }
     
     eq (widget) {
